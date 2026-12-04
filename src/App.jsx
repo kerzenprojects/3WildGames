@@ -1,32 +1,11 @@
-import { useEffect, useState } from 'react';
 import ProductCard from './components/ProductCard';
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import useProducts from './hooks/useProducts';
 
 function App() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    async function cargarProductos() {
-      try {
-        const response = await fetch('/productos.json');
-        if (!response.ok) {
-          throw new Error(`No se pudieron cargar los productos (${response.status})`);
-        }
-        const data = await response.json();
-        setProducts(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    cargarProductos();
-  }, []);
+  const { products, loading, error } = useProducts();
 
   if (loading) return <p>Cargando...</p>;
   if (error) return <p role="alert">Error: {error}</p>;

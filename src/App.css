@@ -36,10 +36,10 @@ body {
   color: #fff;
 }
 
-.header__logo,
-.header__logo a {
+.header__logo {
+  margin: 0;
+  font-size: 1.25rem;
   color: #fff;
-  text-decoration: none;
 }
 
 .header__nav {

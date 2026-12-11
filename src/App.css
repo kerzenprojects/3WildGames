@@ -39,10 +39,12 @@ body {
 .header__logo {
   margin: 0;
   font-size: 1.25rem;
+  color: #fff;
 }
 
 .header__nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -56,4 +58,8 @@ body {
   text-align: center;
   background: #1a1a2e;
   color: #fff;
+}
+
+.header a[aria-current='page'] {
+  font-weight: bold;
 }

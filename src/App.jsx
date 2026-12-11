@@ -1,25 +1,28 @@
-import ProductCard from './components/ProductCard';
 import './App.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import useProducts from './hooks/useProducts';
+import useHashRoute from './hooks/useHashRoute';
+import Catalog from './pages/Catalog';
+import ProductDetail from './pages/ProductDetail';
+import NotFound from './pages/NotFound';
 
 function App() {
-  const { products, loading, error } = useProducts();
+  const path = useHashRoute();
+  const parts = path.split('/');
 
-  if (loading) return <p>Cargando...</p>;
-  if (error) return <p role="alert">Error: {error}</p>;
+  let page;
+  if (path === '/') {
+    page = <Catalog />;
+  } else if (parts[1] === 'producto' && parts[2]) {
+    page = <ProductDetail id={parts[2]} />;
+  } else {
+    page = <NotFound />;
+  }
 
   return (
     <div className="app">
       <Header />
-      <main className="app__main">
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </main>
+      <main className="app__main">{page}</main>
       <Footer />
     </div>
   );

@@ -22,8 +22,8 @@ function ProductCard({ product }) {
       />
       <div className="product-card__body">
         <h3 className="product-card__name">
-          <a className="product-card__link" href={`#/product/${product.id}`}>
-            {product.name}
+          <a className="product-card__link" href={`#/producto/${product.id}`}>
+            {product.nombre}
           </a>
         </h3>
         <p className="product-card__platform">{product.plataforma}</p>

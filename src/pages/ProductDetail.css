@@ -1,0 +1,17 @@
+.product.detail {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.product-detail__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .product.detail {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

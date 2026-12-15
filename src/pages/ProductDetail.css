@@ -1,4 +1,4 @@
-.product.detail {
+.product-detail {
   display: grid;
   gap: 1.5rem;
 }
@@ -10,7 +10,7 @@
 }
 
 @media (min-width: 768px) {
-  .product.detail {
+  .product-detail {
     grid-template-columns: 1fr 1fr;
     align-items: start;
   }

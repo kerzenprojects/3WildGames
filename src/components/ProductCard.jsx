@@ -1,15 +1,5 @@
 import './ProductCard.css';
-
-const formatoCOP = new Intl.NumberFormat('es-CO', {
-  style: 'currency',
-  currency: 'COP',
-  maximumFractionDigits: 0,
-});
-
-const BADGE_CLASS = {
-  juego: 'badge badge--juego',
-  accesorio: 'badge badge--accesorio',
-};
+import { formatoCOP, BADGE_CLASS } from '../utils/productFormat';
 
 function ProductCard({ product }) {
   return (

@@ -6,5 +6,5 @@ export const formatoCOP = new Intl.NumberFormat('es-CO', {
 
 export const BADGE_CLASS = {
   juego: 'badge badge--juego',
-  accesorio: 'badge  badge--accesorio',
+  accesorio: 'badge badge--accesorio',
 };
